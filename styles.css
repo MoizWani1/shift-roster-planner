@@ -32,3 +32,9 @@ main{width:min(1460px,calc(100% - 48px));margin:auto}.heading{display:flex;align
 @media(max-width:350px){.brand{font-size:20px}.brand-icon{width:32px;height:32px}.brand-icon svg{width:27px}.outline{padding:7px 8px}.outline span{display:none}.rr-ui-letter-roll{min-width:91px}.heading h1{font-size:35px}.day{grid-template-columns:82px minmax(0,1fr)}.day-head{padding:7px}.day-head strong{font-size:11px}.board-actions{gap:6px}.stats>div{padding:10px 8px}.stats small{font-size:9px}.stat-icon{width:32px;height:32px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.rr-ui-letter-roll .rr-letters-next{display:none}.rr-ui-letter-roll .rr-letters span{transform:none!important}}
 @media print{body{background:white;color:black}.mast{padding:0 0 10px}.mast nav,.header-actions,.sidebar,.add-day,.shift-actions,.notes,footer,.board-actions,.calendar-caption{display:none!important}main{width:100%}.workspace{display:block}.schedule{padding:0;border:0;box-shadow:none}.heading{padding:10px 0}.heading h1,.heading p{display:none}.board{grid-template-columns:repeat(7,minmax(0,1fr))}.day{display:flex;break-inside:avoid}.day-head{min-height:auto;align-items:center}.day-body{min-height:58px;display:flex;flex-direction:column;padding:5px}.stats{break-inside:avoid}.review{margin-top:10px}.shift-card{border-left:1px solid black;max-width:100%;min-width:0}.week-box{margin:0}}
+
+/* Mobile form ergonomics: avoid forced text-input zoom and preserve context. */
+@media (max-width: 767px) {
+  html { scroll-padding-block: 64px 20px; }
+  input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="button"]):not([type="submit"]), textarea, select { font-size: 16px !important; scroll-margin-block: 12px; }
+}
