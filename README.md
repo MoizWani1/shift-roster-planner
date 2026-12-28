@@ -32,3 +32,7 @@ Node's test runner checks exact uncovered intervals, duplicate worker counting, 
 ## Interface preview
 
 ![Desktop application preview](screenshots/desktop.png)
+
+## Interface credits
+
+The updated calendar-first workspace uses two scoped, adapted MIT-licensed Uiverse.io UI components. See [Third-party notices](THIRD_PARTY_NOTICES.md) for exact element and source links, author copyright and license.

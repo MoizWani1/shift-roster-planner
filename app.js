@@ -12,7 +12,7 @@ let editing=null;
 function persist(){try{localStorage.setItem(key,JSON.stringify(state));$('storage').textContent='Changes saved locally on this device.'}catch{$('storage').textContent='Storage unavailable. Export before closing.'}}
 function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
 function button(text,fn,cls='remove-btn'){const b=node('button',text,cls);b.type='button';b.addEventListener('click',fn);return b}
-for(let i=0;i<DAYS.length;i++){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.id='day-open-'+i;c.setAttribute('aria-label',DAYS[i]+' open');l.append(c,node('span',DAYS[i].slice(0,3)));$('dayChecks').append(l);const o=node('option',DAYS[i]);o.value=i;$('day').append(o)}
+for(let i=0;i<DAYS.length;i++){const l=document.createElement('label'),c=document.createElement('input');l.className='rr-check';c.type='checkbox';c.id='day-open-'+i;c.setAttribute('aria-label',DAYS[i]+' open');const mark=node('span',undefined,'rr-checkbox-mark');mark.setAttribute('aria-hidden','true');l.append(c,mark,node('span',DAYS[i].slice(0,3)));$('dayChecks').append(l);const o=node('option',DAYS[i]);o.value=i;$('day').append(o)}
 function populate(){ $('week').value=state.week;for(const id of ['open','close','minStaff','maxHours','minRest'])$(id).value=state.settings[id];for(let i=0;i<7;i++)$('day-open-'+i).checked=!!state.settings.days[i];}
 function team(){const prior=$('worker').value;const ul=$('workers');ul.replaceChildren();$('worker').replaceChildren();
  if(!state.workers.length){ul.append(node('li','Add a team member to get started.'));$('submitShift').disabled=true;return}
@@ -30,9 +30,9 @@ function render(){
  $('gaps').style.color=r.uncoveredHours>0?'#a33623':'#245e52';$('warningCount').style.color=r.warnings.length?'#a33623':'#245e52';
  for(const e of document.querySelectorAll('.person-hours'))e.textContent=(r.totals[e.dataset.worker]??0).toFixed(1)+'h';
  const board=$('board');board.replaceChildren();
- for(let i=0;i<7;i++){const day=node('article',undefined,'day'),date=new Date(d);date.setDate(date.getDate()+i);const title=node('header',undefined,'day-head');title.append(node('strong',DAYS[i]),node('small',format(date)));
+ for(let i=0;i<7;i++){const day=node('article',undefined,'day'),date=new Date(d);date.setDate(date.getDate()+i);day.dataset.closed=String(!state.settings.days[i]);const title=node('header',undefined,'day-head');title.append(node('strong',DAYS[i]),node('span',format(date),'calendar-date'));
  const gaps=r.daily[i].gaps;
- title.append(node('small',!state.settings.days[i]?'Closed':gaps.length?gaps.length+' gap'+(gaps.length===1?'':'s'):'Covered',!state.settings.days[i]?'':gaps.length?'day-gap':'day-ok'));day.append(title);
+ title.append(node('small',!state.settings.days[i]?'Closed':gaps.length?gaps.length+' gap'+(gaps.length===1?'':'s'):'Covered',!state.settings.days[i]?'day-status':gaps.length?'day-status day-gap':'day-status day-ok'));day.append(title);
  const body=node('div',undefined,'day-body');
  for(const s of r.daily[i].shifts){const w=state.workers.find(w=>w.id===s.worker),card=node('article',undefined,'shift-card');card.style.setProperty('--person',w.color);card.dataset.warning=String(r.warnings.some(w=>w.ids.includes(s.id)));
  card.append(node('b',w.name),node('small',s.start+' – '+s.end,'times'));if(s.role)card.append(node('small',s.role));const actions=node('div',undefined,'shift-actions');const edit=button('Edit',()=>{editing=s.id;$('worker').value=s.worker;$('day').value=s.day;$('start').value=s.start;$('end').value=s.end;$('role').value=s.role;$('submitShift').textContent='Update shift';$('cancelEdit').hidden=false;$('worker').focus()},'edit-btn');edit.setAttribute('aria-label','Edit '+w.name+' '+DAYS[i]+' '+s.start);const del=button('Delete',()=>{state.shifts=state.shifts.filter(x=>x.id!==s.id);if(editing===s.id)cancelEdit();persist();render()});del.setAttribute('aria-label','Delete '+w.name+' '+DAYS[i]+' '+s.start);actions.append(edit,del);card.append(actions);body.append(card)
